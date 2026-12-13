@@ -1,0 +1,40 @@
+[
+  {
+    "method": "forward",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "living_area",
+      "studio",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "floors_total",
+      "living_area_missing",
+      "area_per_room"
+    ],
+    "cv_mae": 4692464.570401278
+  },
+  {
+    "method": "backward",
+    "features": [
+      "building_type_int",
+      "is_apartment",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "living_share",
+      "area_per_room"
+    ],
+    "cv_mae": 4777639.080943867
+  }
+]

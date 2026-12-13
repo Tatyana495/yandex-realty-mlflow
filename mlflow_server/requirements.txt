@@ -1,0 +1,3 @@
+# Окружение .venv для Tracking Server и базовой модели.
+-r ../requirements.txt
+numpy==2.2.6

@@ -1,0 +1,30 @@
+{
+  "candidates": [
+    [
+      "optuna",
+      4467677.661533927,
+      {
+        "iterations": 600,
+        "depth": 7,
+        "learning_rate": 0.02538285142233238,
+        "l2_leaf_reg": 14.108935939319002
+      }
+    ],
+    [
+      "random_search",
+      4436124.476650647,
+      {
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 5.0,
+        "iterations": 800,
+        "depth": 8
+      }
+    ],
+    [
+      "untuned",
+      4548079.51402706,
+      {}
+    ]
+  ],
+  "winner": "random_search"
+}

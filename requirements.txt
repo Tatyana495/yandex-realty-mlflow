@@ -1,0 +1,14 @@
+# Общие зависимости сервера, обучения и ноутбука.
+mlflow==2.22.5
+catboost==1.2.10
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy>=1.26.4,<2.3
+joblib>=1.3,<2
+PyYAML>=6,<7
+
+# PostgreSQL и S3.
+psycopg2-binary>=2.9,<3
+psycopg[binary]>=3,<4
+SQLAlchemy>=2,<3
+boto3>=1.28,<2
