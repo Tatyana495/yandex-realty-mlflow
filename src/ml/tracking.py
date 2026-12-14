@@ -23,7 +23,7 @@ def model_name():
 
 
 def setup():
-    mlflow.set_tracking_uri(os.getenv('MLFLOW_TRACKING_URI', 'http://127.0.0.1:5002'))
+    mlflow.set_tracking_uri(os.getenv('MLFLOW_TRACKING_URI', 'http://127.0.0.1:5003'))
     mlflow.set_experiment(os.getenv('MLFLOW_EXPERIMENT_NAME', 'real_estate_price_prediction'))
     ART.mkdir(parents=True, exist_ok=True)
 
@@ -68,21 +68,24 @@ def model_requirements():
 
 
 def existing_baseline(Xt, yt, saved):
-    """Сверяет метрики версии 1 на текущем тесте с метриками исходного запуска."""
+    """Сверяет метрики базовой версии на текущем тесте с метриками исходного запуска."""
     import mlflow.catboost
     from src.ml.features import prepare_catboost_features
 
     client = mlflow.tracking.MlflowClient()
-    version = client.get_model_version(model_name(), '1')
+    number = os.getenv('MLFLOW_BASELINE_VERSION', '1')
+    version = client.get_model_version(model_name(), number)
     if version.status != 'READY':
-        raise RuntimeError(f"Базовая модель ещё не готова. Статус версии 1 в MLflow — {version.status}")
+        raise RuntimeError(f"Базовая модель ещё не готова. Статус версии {number} в MLflow — {version.status}")
     run = client.get_run(version.run_id)
+    if run.info.status != "FINISHED":
+        raise ValueError("Запуск базовой модели не завершён")
     experiment = client.get_experiment_by_name(
         os.getenv('MLFLOW_EXPERIMENT_NAME', 'real_estate_price_prediction')
     )
     if run.info.experiment_id != experiment.experiment_id:
-        raise ValueError("Версия 1 зарегистрирована в другом эксперименте")
-    model = mlflow.catboost.load_model(f'models:/{model_name()}/1')
+        raise ValueError("Базовая версия зарегистрирована в другом эксперименте")
+    model = mlflow.catboost.load_model(f'models:/{model_name()}/{number}')
     frame = prepare_catboost_features(Xt).loc[:, saved['catboost_features']]
     start = time.perf_counter()
     predictions = model.predict(frame)
@@ -92,8 +95,8 @@ def existing_baseline(Xt, yt, saved):
         previous = run.data.metrics[f'catboost_{key}']
         if not np.isclose(score, previous, rtol=1e-5, atol=0.0001):
             raise ValueError(f"Расхождение по {key}. На текущем тесте {score}, в MLflow {previous}")
-    client.set_model_version_tag(model_name(), '1', 'stage', '01_baseline')
-    scores.update(stage='01_baseline', version='1', run_id=version.run_id,
+    client.set_model_version_tag(model_name(), number, 'stage', '01_baseline')
+    scores.update(stage='01_baseline', version=number, run_id=version.run_id,
                   predict_seconds=seconds, predict_ms_per_row=seconds * 1000 / len(Xt))
     return scores
 

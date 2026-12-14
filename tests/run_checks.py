@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import test_cleaning_and_features as cases
+import test_snapshot as snapshot
 
 
 def notebook_structure():
@@ -20,6 +21,6 @@ def notebook_structure():
 
 
 if __name__ == "__main__":
-    tests = [getattr(cases, k) for k in dir(cases) if k.startswith("test_")]
+    tests = [getattr(module, k) for module in (cases, snapshot) for k in dir(module) if k.startswith("test_")]
     suite = unittest.TestSuite(unittest.FunctionTestCase(f) for f in tests + [notebook_structure])
     sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())

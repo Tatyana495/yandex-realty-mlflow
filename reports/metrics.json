@@ -1,8 +1,8 @@
 {
   "ridge": {
-    "mae_rub": 8480024.84,
-    "rmse_rub": 21681294.89,
-    "r2": 0.6316
+    "mae_rub": 8259345.19,
+    "rmse_rub": 21533943.64,
+    "r2": 0.6366
   },
   "dummy_median": {
     "mae_rub": 10252751.51,
@@ -10,10 +10,10 @@
     "r2": -0.0426
   },
   "catboost": {
-    "mae_rub": 4205322.58,
-    "rmse_rub": 15843854.69,
-    "r2": 0.8033
+    "mae_rub": 4209923.01,
+    "rmse_rub": 15702084.32,
+    "r2": 0.8068
   },
   "test_rows": 26362,
-  "catboost_trees": 735
+  "catboost_trees": 800
 }
