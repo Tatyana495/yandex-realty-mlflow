@@ -1,30 +1,50 @@
 {
-  "candidates": [
-    [
-      "optuna",
-      4467677.661533927,
-      {
-        "iterations": 600,
-        "depth": 7,
-        "learning_rate": 0.02538285142233238,
-        "l2_leaf_reg": 14.108935939319002
-      }
+  "chosen": {
+    "method": "optuna",
+    "number": 10,
+    "params": {
+      "iterations": 800,
+      "depth": 7,
+      "learning_rate": 0.07445461068272924,
+      "l2_leaf_reg": 8.481976735259716
+    },
+    "fold_mae": [
+      4469398.096719722,
+      4677305.807030336,
+      4263525.5445726365
     ],
-    [
-      "random_search",
-      4436124.476650647,
-      {
-        "learning_rate": 0.04,
-        "l2_leaf_reg": 5.0,
-        "iterations": 800,
-        "depth": 8
-      }
-    ],
-    [
-      "untuned",
-      4548079.51402706,
-      {}
-    ]
+    "cv_mae": 4470076.482774232,
+    "cv_std": 168925.76585711623
+  },
+  "features": [
+    "building_type_int",
+    "floor",
+    "is_apartment",
+    "rooms",
+    "total_area",
+    "build_year",
+    "latitude",
+    "longitude",
+    "ceiling_height",
+    "floors_total",
+    "has_elevator",
+    "living_share"
   ],
-  "winner": "random_search"
+  "reference": {
+    "method": "stage4",
+    "number": 0,
+    "cv_mae": 4541887.87599304,
+    "fold_mae": [
+      4320400.611171464,
+      4980160.710249071,
+      4325102.306558585
+    ],
+    "cv_std": 309911.6373204778,
+    "params": {
+      "iterations": 250,
+      "depth": 6,
+      "learning_rate": 0.07,
+      "l2_leaf_reg": 5.0
+    }
+  }
 }

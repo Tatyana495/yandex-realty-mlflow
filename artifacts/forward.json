@@ -1,0 +1,187 @@
+[
+  {
+    "change": "latitude",
+    "features": [
+      "building_type_int",
+      "total_area",
+      "latitude"
+    ],
+    "fold_mae": [
+      4743148.516744923,
+      6006848.866502788,
+      5327869.340944862
+    ],
+    "cv_mae": 5359288.908064191
+  },
+  {
+    "change": "longitude",
+    "features": [
+      "building_type_int",
+      "total_area",
+      "latitude",
+      "longitude"
+    ],
+    "fold_mae": [
+      4172728.574389889,
+      5347943.481283535,
+      4905213.005668115
+    ],
+    "cv_mae": 4808628.353780513
+  },
+  {
+    "change": "build_year",
+    "features": [
+      "building_type_int",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude"
+    ],
+    "fold_mae": [
+      3925123.9605608056,
+      5347481.973530521,
+      4896239.9999230895
+    ],
+    "cv_mae": 4722948.644671472
+  },
+  {
+    "change": "floor",
+    "features": [
+      "building_type_int",
+      "floor",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude"
+    ],
+    "fold_mae": [
+      4111808.2159301955,
+      5383878.957276872,
+      4688603.0949710645
+    ],
+    "cv_mae": 4728096.756059377
+  },
+  {
+    "change": "is_apartment",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude"
+    ],
+    "fold_mae": [
+      4039429.1446940536,
+      5388123.158808896,
+      4710274.662135105
+    ],
+    "cv_mae": 4712608.9885460185
+  },
+  {
+    "change": "ceiling_height",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height"
+    ],
+    "fold_mae": [
+      4360486.98943983,
+      5069207.766649156,
+      4485895.543060432
+    ],
+    "cv_mae": 4638530.099716473
+  },
+  {
+    "change": "floors_total",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "floors_total"
+    ],
+    "fold_mae": [
+      4269763.462370318,
+      5206879.078040508,
+      4394598.766603069
+    ],
+    "cv_mae": 4623747.102337965
+  },
+  {
+    "change": "has_elevator",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "floors_total",
+      "has_elevator"
+    ],
+    "fold_mae": [
+      4282232.932660219,
+      5236847.470753828,
+      4439436.266275352
+    ],
+    "cv_mae": 4652838.889896466
+  },
+  {
+    "change": "rooms",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "floors_total",
+      "has_elevator"
+    ],
+    "fold_mae": [
+      4323362.352204487,
+      5250416.524571485,
+      4462921.874918066
+    ],
+    "cv_mae": 4678900.2505646795
+  },
+  {
+    "change": "living_share",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "floors_total",
+      "has_elevator",
+      "living_share"
+    ],
+    "fold_mae": [
+      4398622.667686855,
+      5215538.806014063,
+      4446176.112407711
+    ],
+    "cv_mae": 4686779.195369543
+  }
+]

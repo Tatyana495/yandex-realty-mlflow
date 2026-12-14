@@ -60,7 +60,11 @@ def real_estate_cleaning():
             missing_columns = sorted(set(critical_columns) - set(df_clean.columns))
             if missing_columns:
                 raise ValueError(f"Отсутствуют критичные столбцы: {missing_columns}")
-            if df_clean[critical_columns].isna().any().any():
+            required_non_null = [
+                col for col in critical_columns
+                if col not in {"living_area", "kitchen_area"}
+            ]
+            if df_clean[required_non_null].isna().any().any():
                 raise ValueError("После очистки остались пропуски в критичных столбцах")
             if df_clean["flat_id"].duplicated().any():
                 raise ValueError("Обнаружены повторяющиеся flat_id")

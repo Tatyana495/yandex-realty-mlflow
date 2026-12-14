@@ -1,0 +1,214 @@
+[
+  {
+    "change": "living_share",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "kitchen_area",
+      "living_area",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "living_area_missing",
+      "relative_floor",
+      "kitchen_share",
+      "area_per_room"
+    ],
+    "fold_mae": [
+      4483951.588080732,
+      5396550.942613162,
+      4484622.137082672
+    ],
+    "cv_mae": 4788374.889258855
+  },
+  {
+    "change": "living_area_missing",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "kitchen_area",
+      "living_area",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "relative_floor",
+      "kitchen_share",
+      "area_per_room"
+    ],
+    "fold_mae": [
+      4365541.9458945375,
+      5322251.880873537,
+      4526920.993428893
+    ],
+    "cv_mae": 4738238.273398989
+  },
+  {
+    "change": "living_area",
+    "features": [
+      "building_type_int",
+      "floor",
+      "is_apartment",
+      "kitchen_area",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "relative_floor",
+      "kitchen_share",
+      "area_per_room"
+    ],
+    "fold_mae": [
+      4410740.824208789,
+      5254852.197581747,
+      4538747.405916298
+    ],
+    "cv_mae": 4734780.142568944
+  },
+  {
+    "change": "floor",
+    "features": [
+      "building_type_int",
+      "is_apartment",
+      "kitchen_area",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "relative_floor",
+      "kitchen_share",
+      "area_per_room"
+    ],
+    "fold_mae": [
+      4413494.220503149,
+      5255617.463130447,
+      4625876.692931441
+    ],
+    "cv_mae": 4764996.1255216785
+  },
+  {
+    "change": "area_per_room",
+    "features": [
+      "building_type_int",
+      "is_apartment",
+      "kitchen_area",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "relative_floor",
+      "kitchen_share"
+    ],
+    "fold_mae": [
+      4386368.754927591,
+      5263270.024907421,
+      4597927.475454117
+    ],
+    "cv_mae": 4749188.751763043
+  },
+  {
+    "change": "relative_floor",
+    "features": [
+      "building_type_int",
+      "is_apartment",
+      "kitchen_area",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "kitchen_share"
+    ],
+    "fold_mae": [
+      4503169.072168326,
+      5296022.21707716,
+      4579304.610666303
+    ],
+    "cv_mae": 4792831.966637263
+  },
+  {
+    "change": "kitchen_area",
+    "features": [
+      "building_type_int",
+      "is_apartment",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "flats_count",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "kitchen_share"
+    ],
+    "fold_mae": [
+      4397072.254027695,
+      5261709.513463893,
+      4495293.650112276
+    ],
+    "cv_mae": 4718025.139201288
+  },
+  {
+    "change": "flats_count",
+    "features": [
+      "building_type_int",
+      "is_apartment",
+      "rooms",
+      "total_area",
+      "build_year",
+      "latitude",
+      "longitude",
+      "ceiling_height",
+      "floors_total",
+      "has_elevator",
+      "kitchen_area_missing",
+      "kitchen_share"
+    ],
+    "fold_mae": [
+      4408848.6940253535,
+      5307511.281164811,
+      4438490.9908395335
+    ],
+    "cv_mae": 4718283.655343233
+  }
+]

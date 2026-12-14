@@ -1,40 +1,50 @@
 [
   {
     "method": "forward",
+    "selection_cv_mae": 4686779.195369543,
     "features": [
       "building_type_int",
       "floor",
       "is_apartment",
-      "living_area",
-      "studio",
+      "rooms",
       "total_area",
       "build_year",
       "latitude",
       "longitude",
       "ceiling_height",
       "floors_total",
-      "living_area_missing",
-      "area_per_room"
+      "has_elevator",
+      "living_share"
     ],
-    "cv_mae": 4692464.570401278
+    "fold_mae": [
+      4320400.611171464,
+      4980160.710249071,
+      4325102.306558585
+    ],
+    "cv_mae": 4541887.87599304
   },
   {
     "method": "backward",
+    "selection_cv_mae": 4718283.655343233,
     "features": [
       "building_type_int",
       "is_apartment",
+      "rooms",
       "total_area",
       "build_year",
       "latitude",
       "longitude",
       "ceiling_height",
-      "flats_count",
       "floors_total",
       "has_elevator",
       "kitchen_area_missing",
-      "living_share",
-      "area_per_room"
+      "kitchen_share"
     ],
-    "cv_mae": 4777639.080943867
+    "fold_mae": [
+      4422997.429073905,
+      4926958.0732560735,
+      4428604.209167133
+    ],
+    "cv_mae": 4592853.237165704
   }
 ]

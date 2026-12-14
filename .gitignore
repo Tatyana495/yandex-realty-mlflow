@@ -30,3 +30,14 @@ compose.backup.yaml
 !artifacts/model_comparison.csv
 !artifacts/optuna_trials.csv
 !artifacts/random_search.csv
+
+!artifacts/eda_*.csv
+*.pid
+*.lock.tmp
+mlflow_local/
+realty_final_backup/
+*.password
+*.crt
+*.p12
+*.sqlite*
+*.parquet

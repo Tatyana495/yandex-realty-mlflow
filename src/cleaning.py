@@ -44,54 +44,16 @@ def remove_invalid_areas(df):
 
 
 def clean_missing_values(df):
+    """Отмечает пропуски без вычисления статистик по всей выборке."""
     df = df.copy()
 
     columns = ["kitchen_area", "living_area"]
 
     for column in columns:
-        df[f"{column}_missing"] = (df[column] == 0)
-
-        df[column] = df[column].replace(0, np.nan)
-
-        median_by_rooms = (
-            df.groupby("rooms")[column].transform("median")
+        df[f"{column}_missing"] = (
+            df[column].isna() | df[column].eq(0)
         )
-
-        df[column] = df[column].fillna(median_by_rooms)
-
-        df[column] = df[column].fillna(df[column].median())
-
-    # После замены нулей сумма площадей может превысить общую.
-    # В этом случае корректируем только восстановленные значения.
-    area_sum = df["kitchen_area"] + df["living_area"]
-    invalid = area_sum > df["total_area"]
-
-    kitchen_missing = df["kitchen_area_missing"]
-    living_missing = df["living_area_missing"]
-
-    mask = invalid & kitchen_missing & ~living_missing
-
-    df.loc[mask, "kitchen_area"] = (
-        df.loc[mask, "total_area"]
-        - df.loc[mask, "living_area"]
-    ) * 0.95
-
-    mask = invalid & living_missing & ~kitchen_missing
-
-    df.loc[mask, "living_area"] = (
-        df.loc[mask, "total_area"]
-        - df.loc[mask, "kitchen_area"]
-    ) * 0.95
-
-    mask = invalid & kitchen_missing & living_missing
-
-    scale = (
-        df.loc[mask, "total_area"] * 0.95
-        / area_sum.loc[mask]
-    )
-
-    df.loc[mask, "kitchen_area"] *= scale
-    df.loc[mask, "living_area"] *= scale
+        df[column] = df[column].replace(0, np.nan)
 
     return df
 

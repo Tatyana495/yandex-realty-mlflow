@@ -32,7 +32,7 @@ def calculate_metrics(y_true: pd.Series, y_pred) -> dict[str, float]:
 
 
 def main() -> None:
-    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5002")
+    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5003")
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(EXPERIMENT_NAME)
 
@@ -106,6 +106,11 @@ def main() -> None:
         mlflow.log_metrics({f"catboost_{key}": value for key, value in metrics.items()})
         mlflow.log_metrics({f"ridge_{key}": value for key, value in ridge_metrics.items()})
 
+        from hashlib import sha256
+        for split in ("train", "test"):
+            path = ROOT / "data" / "ml" / f"{split}.csv"
+            mlflow.log_param(f"{split}_sha256", sha256(path.read_bytes()).hexdigest())
+
         mlflow.catboost.log_model(
             cb_model=catboost_model,
             artifact_path="catboost_model",
@@ -134,7 +139,7 @@ def main() -> None:
                 "ridge": ridge_metrics,
                 "model_name": MODEL_NAME,
                 "experiment_name": EXPERIMENT_NAME,
-                "tracking_uri": tracking_uri,
+                "tracking_uri": "configured via MLFLOW_TRACKING_URI",
             },
             "baseline_evaluation.json",
         )
